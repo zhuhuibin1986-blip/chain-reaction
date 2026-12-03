@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chain Reaction — the two-letter word-chain game</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<main id="app">
+  <!-- ============ TITLE SCREEN ============ -->
+  <section id="screen-title" class="screen" aria-label="Title screen">
+    <div class="logo">CHAIN<br>REACTION</div>
+    <p class="tagline">The two-letter word-chain game</p>
+    <div class="howto">
+      <h2>How to play</h2>
+      <ol>
+        <li><b>Start word:</b> CASTLE. Your word must begin with its <b>last two letters</b> — <span class="pair">LE</span>.</li>
+        <li><b>Chain it:</b> LEMON starts with LE, then ONION starts with ON… every word hands you its last two letters.</li>
+        <li><b>Beat the clock:</b> 90 seconds. Longer words score more, streaks pay extra.</li>
+      </ol>
+      <p class="twist">✨ <b>The twist:</b> each round has a <b>spark letter</b>. Any word containing it earns <b>+50</b>. If a chain hits a dead end, you complete it (+25) and a fresh word is dealt.</p>
+      <p class="controls"><b>Controls:</b> type a word, press <kbd>Enter</kbd> to play it · <kbd>S</kbd> swap word (2 per game, −25) · <kbd>R</kbd> play again</p>
+    </div>
+    <button id="btn-start" class="big-btn" type="button">▶ Start chaining</button>
+    <p class="best">Best score: <span id="best-title">0</span></p>
+  </section>
+
+  <!-- ============ PLAY SCREEN ============ -->
+  <section id="screen-play" class="screen hidden" aria-label="Game screen">
+    <header class="hud">
+      <div class="hud-box"><span class="hud-label">SCORE</span><span id="score" class="hud-value">0</span></div>
+      <div class="hud-box"><span class="hud-label">TIME</span><span id="time" class="hud-value">90</span></div>
+      <div class="hud-box"><span class="hud-label">STREAK</span><span id="streak" class="hud-value">×0</span></div>
+      <div class="hud-box spark-box"><span class="hud-label">✨ SPARK</span><span id="spark" class="hud-value spark">O</span></div>
+    </header>
+    <div id="timerbar" class="timerbar"><div id="timerfill"></div></div>
+
+    <div class="prompt">
+      <p class="prompt-label">Next word must start with</p>
+      <p class="prompt-pair" id="prompt-pair">LE</p>
+      <p class="prompt-hint" id="prompt-hint">…from CASTLE</p>
+    </div>
+
+    <form id="word-form" autocomplete="off">
+      <input id="word-input" type="text" maxlength="8" placeholder="Type a word…" aria-label="Your word" autofocus>
+      <button id="btn-play" class="big-btn" type="submit">Play it ⏎</button>
+    </form>
+    <p id="feedback" class="feedback" aria-live="polite">Type a word starting with LE.</p>
+
+    <div class="chain-wrap">
+      <p class="chain-label">YOUR CHAIN</p>
+      <div id="chain" class="chain"></div>
+    </div>
+
+    <div class="play-actions">
+      <button id="btn-swap" class="small-btn" type="button">↻ Swap word (−25) · <span id="swaps-left">2</span> left</button>
+      <button id="btn-quit" class="small-btn" type="button">End game</button>
+    </div>
+  </section>
+
+  <!-- ============ END SCREEN ============ -->
+  <section id="screen-end" class="screen hidden" aria-label="Game over screen">
+    <h1 class="over-title">⏱ TIME'S UP!</h1>
+    <p class="over-sub">Your chain reaction fizzled out — nicely done.</p>
+    <p class="final-score"><span id="final-score">0</span><span class="final-label">points</span></p>
+    <p id="new-best" class="new-best hidden">🏆 NEW BEST SCORE!</p>
+    <div class="stats">
+      <div class="stat"><span class="stat-value" id="stat-words">0</span><span class="stat-label">words chained</span></div>
+      <div class="stat"><span class="stat-value" id="stat-longest">—</span><span class="stat-label">longest word</span></div>
+      <div class="stat"><span class="stat-value" id="stat-streak">0</span><span class="stat-label">best streak</span></div>
+      <div class="stat"><span class="stat-value" id="stat-spark">0</span><span class="stat-label">✨ spark hits</span></div>
+    </div>
+    <button id="btn-again" class="big-btn" type="button">↻ Play again (R)</button>
+    <p class="best">Best score: <span id="best-end">0</span></p>
+  </section>
+</main>
+<p id="status" class="sr-only" aria-live="polite"></p>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
