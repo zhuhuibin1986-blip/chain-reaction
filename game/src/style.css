@@ -1,0 +1,109 @@
+/* Chain Reaction — a bright, readable, all-DOM word game. No web fonts, no images. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: #17122b;
+  color: #f5f0ff;
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  min-height: 100vh;
+}
+#app { max-width: 760px; margin: 0 auto; padding: 28px 20px 40px; }
+.screen { text-align: center; }
+.hidden { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* ---- title ---- */
+.logo {
+  font-size: 64px; line-height: 0.95; font-weight: 900; letter-spacing: 2px;
+  color: #ffd23f;
+  text-shadow: 0 4px 0 #e4572e, 0 8px 24px rgba(0,0,0,.5);
+  margin: 8px 0 6px;
+}
+.tagline { font-size: 20px; color: #c9b8ff; margin: 4px 0 20px; }
+.howto {
+  background: #241b45; border: 2px solid #4a3670; border-radius: 16px;
+  text-align: left; padding: 18px 22px; margin: 0 auto 22px; max-width: 640px;
+}
+.howto h2 { margin: 0 0 10px; font-size: 20px; color: #ffd23f; }
+.howto ol { margin: 0 0 10px; padding-left: 22px; line-height: 1.55; font-size: 16px; }
+.howto li { margin-bottom: 6px; }
+.pair {
+  display: inline-block; background: #ffd23f; color: #17122b; font-weight: 900;
+  border-radius: 6px; padding: 1px 8px; letter-spacing: 2px;
+}
+.twist { background: #3a2a12; border: 1px solid #ffd23f; border-radius: 10px; padding: 10px 12px; line-height: 1.5; font-size: 15px; }
+.controls { font-size: 14px; color: #b9a8e8; line-height: 1.5; }
+kbd { background: #17122b; border: 1px solid #8a76c9; border-bottom-width: 3px; border-radius: 5px; padding: 1px 7px; font-family: inherit; }
+.big-btn {
+  background: #e4572e; color: #fff; border: none; border-radius: 12px;
+  font-size: 22px; font-weight: 800; padding: 14px 34px; cursor: pointer;
+  box-shadow: 0 5px 0 #a83218;
+}
+.big-btn:hover { background: #f06a40; }
+.big-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #a83218; }
+.best { color: #b9a8e8; font-size: 15px; margin-top: 16px; }
+
+/* ---- play HUD ---- */
+.hud { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.hud-box {
+  background: #241b45; border: 2px solid #4a3670; border-radius: 12px;
+  padding: 8px 16px; min-width: 104px;
+}
+.hud-label { display: block; font-size: 12px; letter-spacing: 2px; color: #b9a8e8; }
+.hud-value { display: block; font-size: 30px; font-weight: 900; line-height: 1.1; }
+.spark-box { border-color: #ffd23f; }
+.spark { color: #ffd23f; }
+.timerbar { height: 10px; background: #241b45; border-radius: 6px; margin: 14px 0 6px; overflow: hidden; }
+#timerfill { height: 100%; width: 100%; background: #2ec4b6; border-radius: 6px; transition: width .25s linear; }
+#timerfill.low { background: #e4572e; }
+
+.prompt { margin: 10px 0 4px; }
+.prompt-label { font-size: 16px; color: #c9b8ff; margin: 0; }
+.prompt-pair {
+  font-size: 72px; font-weight: 900; letter-spacing: 8px; color: #ffd23f;
+  margin: 2px 0; line-height: 1;
+  text-shadow: 0 4px 0 rgba(0,0,0,.4);
+}
+.prompt-hint { font-size: 15px; color: #b9a8e8; margin: 0 0 12px; }
+
+#word-form { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+#word-input {
+  font-size: 26px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase;
+  text-align: center; color: #17122b; background: #fff;
+  border: 3px solid #ffd23f; border-radius: 12px; padding: 10px 14px; width: 280px;
+}
+#word-input.shake { animation: shake .3s; border-color: #e4572e; }
+@keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.feedback { min-height: 26px; font-size: 17px; font-weight: 700; margin: 12px 0 6px; }
+.feedback.good { color: #2ec4b6; }
+.feedback.bad { color: #ff8a70; }
+
+.chain-wrap { background: #241b45; border: 2px solid #4a3670; border-radius: 14px; padding: 12px 14px; margin-top: 10px; min-height: 96px; }
+.chain-label { font-size: 12px; letter-spacing: 2px; color: #b9a8e8; margin: 0 0 8px; text-align: left; }
+.chain { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chain-chip {
+  background: #17122b; border: 2px solid #8a76c9; border-radius: 8px;
+  padding: 6px 10px; font-weight: 800; letter-spacing: 1px; font-size: 16px;
+}
+.chain-chip.spark-hit { border-color: #ffd23f; color: #ffd23f; }
+.chain-arrow { color: #8a76c9; font-weight: 900; }
+.play-actions { margin-top: 16px; display: flex; gap: 10px; justify-content: center; }
+.small-btn {
+  background: #241b45; color: #f5f0ff; border: 2px solid #4a3670; border-radius: 10px;
+  font-size: 15px; font-weight: 700; padding: 9px 16px; cursor: pointer;
+}
+.small-btn:hover { border-color: #8a76c9; }
+
+/* ---- end ---- */
+.over-title { font-size: 52px; color: #ffd23f; margin: 18px 0 4px; letter-spacing: 2px; }
+.over-sub { font-size: 18px; color: #c9b8ff; margin: 0 0 8px; }
+.final-score { font-size: 84px; font-weight: 900; color: #2ec4b6; margin: 6px 0; line-height: 1; }
+.final-label { display: block; font-size: 18px; color: #b9a8e8; font-weight: 600; letter-spacing: 3px; }
+.new-best { font-size: 22px; font-weight: 900; color: #ffd23f; margin: 6px 0; }
+.stats { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 18px 0 22px; }
+.stat {
+  background: #241b45; border: 2px solid #4a3670; border-radius: 12px;
+  padding: 12px 14px; min-width: 130px;
+}
+.stat-value { display: block; font-size: 26px; font-weight: 900; }
+.stat-label { display: block; font-size: 13px; color: #b9a8e8; margin-top: 2px; }
